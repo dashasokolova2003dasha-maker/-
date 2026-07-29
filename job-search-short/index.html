@@ -1,0 +1,107 @@
+<div class="slide" data-slide="15">
+    <h2>Что написано в вакансии vs Что хотел сказать автор</h2>
+    <ul class="plan-list">
+        <li>
+            <span>«Умение работать в условиях неопределенности»</span>
+            <button class="hint-btn" data-hint="hint-cover-101">?</button>
+            <div class="hint-popup" id="hint-cover-101">
+                <button class="hint-close">&times;</button>
+                <blockquote>"Процессов нет, ТЗ не будет, приоритеты меняются три раза в день. Полный хаос в задачах".</blockquote>
+            </div>
+        </li>
+
+        <li>
+            <span>«Оптимизация существующих запросов»</span>
+            <button class="hint-btn" data-hint="hint-cover-102">?</button>
+            <div class="hint-popup" id="hint-cover-102">
+                <button class="hint-close">&times;</button>
+                <blockquote>"В наследство достанутся легаси-код и монструозные запросы на 1000 строк".</blockquote>
+            </div>
+        </li>
+
+        <li>
+            <span>«Самостоятельный поиск точек роста бизнеса»</span>
+            <button class="hint-btn" data-hint="hint-cover-103">?</button>
+            <div class="hint-popup" id="hint-cover-103">
+                <button class="hint-close">&times;</button>
+                <blockquote>"Менеджер сам не понимает, зачем аналитик. Ждут решения с первого дня".</blockquote>
+            </div>
+        </li>
+
+        <li>
+            <span>«Развитие аналитической культуры в компании»</span>
+            <button class="hint-btn" data-hint="hint-cover-104">?</button>
+            <div class="hint-popup" id="hint-cover-104">
+                <button class="hint-close">&times;</button>
+                <blockquote>"Ты единственный, кто понимает метрики. Придётся всё объяснять".</blockquote>
+            </div>
+        </li>
+
+        <li>
+            <span>«Широкий кругозор, готовность подключаться к смежным задачам»</span>
+            <button class="hint-btn" data-hint="hint-cover-105">?</button>
+            <div class="hint-popup" id="hint-cover-105">
+                <button class="hint-close">&times;</button>
+                <blockquote>"Будешь и аналитиком, и инженером, и кем скажут".</blockquote>
+            </div>
+        </li>
+
+        <li>
+            <span>«Стартап-атмосфера / быстрое развитие»</span>
+            <button class="hint-btn" data-hint="hint-cover-106">?</button>
+            <div class="hint-popup" id="hint-cover-106">
+                <button class="hint-close">&times;</button>
+                <blockquote>"Переработки, хаос и всё срочно".</blockquote>
+            </div>
+        </li>
+      <!-- HTML: просто убираешь ВСЕ data-slide -->
+
+<div class="slide active">...</div>
+<div class="slide">...</div>
+<div class="slide">...</div>
+<!-- и так далее -->
+
+<!-- JS: переписанный скрипт -->
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[index].classList.add('active');
+        document.getElementById('currentSlide').textContent = index + 1;
+        updateButtonStates();
+    }
+
+    function updateButtonStates() {
+        document.getElementById('prevBtn').disabled = currentSlide === 0;
+        document.getElementById('nextBtn').disabled = currentSlide === slides.length - 1;
+    }
+
+    function nextSlide() {
+        if (currentSlide < slides.length - 1) {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // обновляем общее количество слайдов автоматически
+    document.getElementById('totalSlides').textContent = slides.length;
+
+    showSlide(0);
+</script>
+    </ul>
+</div>
